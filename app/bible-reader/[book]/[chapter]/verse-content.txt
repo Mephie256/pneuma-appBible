@@ -1,0 +1,18 @@
+This file will contain the verse rendering JSX section that needs to be inserted into page.tsx
+between the <main> opening tag and </main> closing tag.
+
+The section should render:
+1. Book Introduction view (when viewMode === 'book-intro')
+2. Book Outline view (when viewMode === 'book-outline')  
+3. Chapter Introduction view (when viewMode === 'chapter-intro')
+4. Chapter Outline view (when viewMode === 'chapter-outline')
+5. Verses view (when viewMode === 'verses') - THE MAIN MISSING PIECE
+6. Chapter Prayer view (when viewMode === 'chapter-prayer')
+7. Book Prayer view (when viewMode === 'book-prayer')
+
+Each verse should:
+- Have data-verse-number attribute
+- Display verse number
+- Show English and/or Luganda text based on language setting
+- Support highlighting, bookmarking, notes, commentary
+- Use dangerouslySetInnerHTML for HTML content

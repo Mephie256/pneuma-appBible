@@ -1,0 +1,10 @@
+LINE 610 FIX:
+
+OLD:
+        fetch(`/api/outlines?book_id=${bookIdNum}&language=english`)
+
+NEW:
+        fetch(`/api/outlines?book_id=${bookData.book.id}&language=english`)
+
+REASON: bookIdNum is parsed from URL params (e.g., "matthew") which is not a number. 
+The correct database ID is in bookData.book.id (which is 41 for Matthew).

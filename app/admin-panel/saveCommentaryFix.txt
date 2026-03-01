@@ -1,0 +1,32 @@
+  const saveCommentary = async () => {
+    if (!selectedBook || !chapter || !verseNumber) { 
+      setMessage('Please select book, chapter, and verse number'); 
+      return; 
+    }
+    
+    setSavingCommentary(true);
+    try {
+      const bookId = books.find(b => b.name === selectedBook)?.id;
+      if (!bookId) throw new Error('Book not found');
+
+      const res = await fetch('/api/commentaries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          bookId,
+          chapter: parseInt(chapter),
+          verseNumber: parseInt(verseNumber),
+          commentaryText: englishCommentary,
+          lugandaCommentaryText: lugandaCommentary
+        })
+      });
+
+      if (!res.ok) throw new Error(`${res.status}`);
+      const data = await res.json();
+      setMessage('✅ Commentary saved successfully!');
+    } catch (error) {
+      setMessage('❌ Error: ' + (error instanceof Error ? error.message : String(error)));
+    }
+    setSavingCommentary(false);
+    setTimeout(() => setMessage(''), 3000);
+  };

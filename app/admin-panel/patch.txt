@@ -1,0 +1,7 @@
+Search for:
+          englishCommentary,
+          lugandaCommentary
+
+Replace with:
+          commentaryText: englishCommentary,
+          lugandaCommentaryText: lugandaCommentary

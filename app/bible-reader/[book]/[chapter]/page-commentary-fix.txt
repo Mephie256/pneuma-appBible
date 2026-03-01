@@ -1,0 +1,27 @@
+Find line 2087-2093 in page.tsx and replace:
+
+OLD:
+      {/* Commentary Popup */}
+      {commentaryVerse && (
+        <CommentaryPopup
+          isOpen={commentaryModalOpen}
+          onClose={() => setCommentaryModalOpen(false)}
+          bookId={commentaryVerse.bookId}
+          chapter={commentaryVerse.chapter}
+          verseNumber={commentaryVerse.verseNumber}
+          bookName={bookInfo?.name_english || ''}
+        />
+      )}
+
+WITH:
+      {/* Commentary Popup */}
+      {commentaryVerse && (
+        <CommentaryPopup
+          isOpen={commentaryModalOpen}
+          onClose={() => setCommentaryModalOpen(false)}
+          bookId={commentaryVerse.bookId}
+          chapter={commentaryVerse.chapter}
+          verseNumber={commentaryVerse.verseNumber}
+          language={language}
+        />
+      )}
